@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>แบบฝึกหัดอนุพันธ์ ตรีโกณ/เอกซ์โพเนนเชียล/ลอการิทึม 20 ข้อ</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #d7dee6;
+    --border-strong: #b7c2cf;
+    --text: #1c2530;
+    --text-muted: #5c6b7a;
+    --accent: #1e6f6b;
+    --accent-strong: #16524f;
+    --accent-contrast: #f4fbfa;
+    --accent-soft: #e2f0ef;
+    --success: #1f7a45;
+    --success-soft: #e3f4e9;
+    --danger: #b8412e;
+    --danger-soft: #fbe7e3;
+    --shadow: 0 1px 2px rgba(28, 37, 48, 0.06), 0 8px 24px -16px rgba(28, 37, 48, 0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10151b;
+      --surface: #182029;
+      --border: #2b3642;
+      --border-strong: #3b4855;
+      --text: #e7ecf1;
+      --text-muted: #93a2b1;
+      --accent: #52c2bb;
+      --accent-strong: #79d6d0;
+      --accent-contrast: #0a1512;
+      --accent-soft: #1b3634;
+      --success: #59c983;
+      --success-soft: #163826;
+      --danger: #f28b7a;
+      --danger-soft: #3a1f1c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Sarabun", sans-serif;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand .title {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .brand .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .score-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .score-chip {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+  .btn:focus-visible, input:focus-visible, .btn-check:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  header.intro {
+    padding: 28px 0 8px;
+  }
+
+  header.intro h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 1.7rem;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  header.intro p {
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin: 4px 0;
+    font-size: 0.94rem;
+  }
+
+  .notation-box {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .notation-box code {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.85em;
+  }
+
+  section.group {
+    margin-top: 34px;
+  }
+
+  .group-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .group-heading h2 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .group-heading span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 150ms ease;
+  }
+
+  .card[data-state="correct"] { border-color: var(--success); }
+  .card[data-state="incorrect"] { border-color: var(--danger); }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .qnum {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    min-width: 1.6em;
+  }
+
+  .fx {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 1.02rem;
+  }
+
+  .sqrt { display: inline-flex; align-items: flex-end; }
+  .sqrt .radicand { border-top: 1.4px solid currentColor; padding: 0 3px; margin-left: 1px; }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; font-size: 0.88em; margin: 0 2px; }
+  .frac .num { border-bottom: 1.4px solid currentColor; padding: 0 4px; }
+  .frac .den { padding: 0 4px; }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .input-row .prefix {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    padding: 7px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .btn-check {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-check:hover { background: var(--accent); color: var(--accent-contrast); }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 22px;
+    gap: 8px;
+  }
+
+  .chip {
+    font-size: 0.76rem;
+    font-weight: 700;
+    border-radius: 3px;
+    padding: 2px 8px;
+    letter-spacing: 0.02em;
+  }
+  .chip[data-state="unanswered"] { background: var(--border); color: var(--text-muted); }
+  .chip[data-state="correct"] { background: var(--success-soft); color: var(--success); }
+  .chip[data-state="incorrect"] { background: var(--danger-soft); color: var(--danger); }
+
+  .reveal-link {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 0;
+  }
+  .reveal-link:hover { color: var(--accent); }
+
+  .answer-box {
+    display: none;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 0.92rem;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+  .answer-box.shown { display: block; }
+
+  footer.note {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .btn, .btn-check { transition: none; }
+  }
+
+  @media (max-width: 480px) {
+    .topbar { padding: 12px 16px; }
+    header.intro { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand">
+      <div class="title">แบบฝึกหัดอนุพันธ์</div>
+      <div class="subtitle">ตรีโกณมิติ · เอกซ์โพเนนเชียล · ลอการิทึม · 20 ข้อ</div>
+    </div>
+    <div class="score-panel">
+      <span class="score-chip" id="scoreChip">ทำถูก 0 / 20</span>
+      <button class="btn" id="revealAllBtn" type="button">แสดงเฉลยทั้งหมด</button>
+      <button class="btn" id="resetBtn" type="button">เริ่มใหม่</button>
+    </div>
+  </div>
+
+  <header class="intro">
+    <h1>หาอนุพันธ์ f&prime;(x)</h1>
+    <p>พิมพ์คำตอบของแต่ละข้อในช่องด้านล่าง แล้วกด "ตรวจ" เพื่อดูผลทันที ระบบตรวจคำตอบเชิงตัวเลข จึงยอมรับคำตอบที่เขียนต่างรูปแบบกันได้ ตราบใดที่เท่ากันทางพีชคณิต</p>
+    <div class="notation-box">
+      วิธีพิมพ์: ใช้ <code>^</code> แทนยกกำลัง (เช่น <code>x^2</code>), <code>sqrt(...)</code> แทนกรณฑ์, เศษส่วนพิมพ์ด้วย <code>/</code> — ไม่ต้องใส่เครื่องหมายคูณ <code>*</code> ก็ได้ ระบบเติมให้อัตโนมัติ<br>
+      ฟังก์ชันตรีโกณ: <code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code> · เอกซ์โพเนนเชียล: <code>e^x</code> หรือ <code>exp(x)</code> (พิมพ์ <code>e</code> เดี่ยวๆ แทนค่าคงที่ออยเลอร์ได้) · ลอการิทึม: <code>ln(x)</code> แทนลอการิทึมธรรมชาติ, <code>log(x)</code> แทนลอการิทึมฐาน 10
+    </div>
+  </header>
+
+  <section class="group">
+    <div class="group-heading">
+      <h2>หมวดที่ 1 — อนุพันธ์ฟังก์ชันตรีโกณมิติ</h2>
+      <span>ข้อ 1–7 · sin, cos, tan ผสมกฎลูกโซ่และ product rule</span>
+    </div>
+    <div class="grid" id="group1"></div>
+  </section>
+
+  <section class="group">
+    <div class="group-heading">
+      <h2>หมวดที่ 2 — อนุพันธ์ฟังก์ชันเอกซ์โพเนนเชียล</h2>
+      <span>ข้อ 8–14 · e<sup>x</sup>, a<sup>x</sup> ผสมกฎลูกโซ่, product/quotient rule</span>
+    </div>
+    <div class="grid" id="group2"></div>
+  </section>
+
+  <section class="group">
+    <div class="group-heading">
+      <h2>หมวดที่ 3 — อนุพันธ์ฟังก์ชันลอการิทึม</h2>
+      <span>ข้อ 15–20 · ln x, log x ผสมกฎลูกโซ่, product/quotient rule</span>
+    </div>
+    <div class="grid" id="group3"></div>
+  </section>
+
+  <footer class="note">
+    เฉลยที่แสดงเป็นเพียงคำตอบสุดท้ายรูปแบบหนึ่งเท่านั้น คำตอบของนิสิตอาจเขียนต่างรูปแบบ (ขยาย/แยกตัวประกอบ) แต่ถูกต้องได้เช่นกัน หากระบบตรวจว่าถูกต้องแสดงว่าค่าเท่ากันทางพีชคณิตจริง
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function sqrtHtml(inner) { return '<span class="sqrt">&radic;<span class="radicand">' + inner + '</span></span>'; }
+  function fracHtml(num, den) { return '<span class="frac"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>'; }
+
+  var problems = [
+    { id: 1, group: 1, display: "sin x", answer: "cos x", fn: function (x) { return Math.cos(x); }, pts: [0.4, 1, -0.6] },
+    { id: 2, group: 1, display: "cos x", answer: "&minus;sin x", fn: function (x) { return -Math.sin(x); }, pts: [0.4, 1, -0.6] },
+    { id: 3, group: 1, display: "tan x", answer: fracHtml("1", "cos<sup>2</sup> x"), fn: function (x) { return 1 / (Math.cos(x) * Math.cos(x)); }, pts: [0.3, 0.9, -0.5] },
+    { id: 4, group: 1, display: "sin(3x)", answer: "3cos(3x)", fn: function (x) { return 3 * Math.cos(3 * x); }, pts: [0.4, 1, -0.6] },
+    { id: 5, group: 1, display: "cos(x<sup>2</sup>)", answer: "&minus;2x&middot;sin(x<sup>2</sup>)", fn: function (x) { return -2 * x * Math.sin(x * x); }, pts: [0.5, 1, -0.8] },
+    { id: 6, group: 1, display: "x<sup>2</sup>sin x", answer: "2x&middot;sin x + x<sup>2</sup>cos x", fn: function (x) { return 2 * x * Math.sin(x) + x * x * Math.cos(x); }, pts: [0.5, 1, -0.6] },
+    { id: 7, group: 1, display: "tan(2x + 1)", answer: fracHtml("2", "cos<sup>2</sup>(2x + 1)"), fn: function (x) { return 2 / (Math.cos(2 * x + 1) * Math.cos(2 * x + 1)); }, pts: [0.1, 0.5, -0.5] },
+
+    { id: 8, group: 2, display: "e<sup>x</sup>", answer: "e<sup>x</sup>", fn: function (x) { return Math.exp(x); }, pts: [1, -1, 2] },
+    { id: 9, group: 2, display: "e<sup>2x</sup>", answer: "2e<sup>2x</sup>", fn: function (x) { return 2 * Math.exp(2 * x); }, pts: [1, -1, 0.5] },
+    { id: 10, group: 2, display: "e<sup>x<sup>2</sup></sup>", answer: "2x&middot;e<sup>x<sup>2</sup></sup>", fn: function (x) { return 2 * x * Math.exp(x * x); }, pts: [1, -1, 0.5] },
+    { id: 11, group: 2, display: "xe<sup>x</sup>", answer: "e<sup>x</sup>(x + 1)", fn: function (x) { return Math.exp(x) * (x + 1); }, pts: [1, -1, 2] },
+    { id: 12, group: 2, display: fracHtml("e<sup>x</sup>", "x"), answer: fracHtml("e<sup>x</sup>(x &minus; 1)", "x<sup>2</sup>"), fn: function (x) { return (Math.exp(x) * (x - 1)) / (x * x); }, pts: [1, -1, 2] },
+    { id: 13, group: 2, display: "3<sup>x</sup>", answer: "3<sup>x</sup>ln 3", fn: function (x) { return Math.pow(3, x) * Math.log(3); }, pts: [1, -1, 2] },
+    { id: 14, group: 2, display: "e<sup>sin x</sup>", answer: "e<sup>sin x</sup>cos x", fn: function (x) { return Math.exp(Math.sin(x)) * Math.cos(x); }, pts: [0.5, 1, -0.6] },
+
+    { id: 15, group: 3, display: "ln x", answer: fracHtml("1", "x"), fn: function (x) { return 1 / x; }, pts: [1, 2, 0.5] },
+    { id: 16, group: 3, display: "ln(3x + 1)", answer: fracHtml("3", "3x + 1"), fn: function (x) { return 3 / (3 * x + 1); }, pts: [1, 2, 0.5] },
+    { id: 17, group: 3, display: "ln(x<sup>2</sup> + 1)", answer: fracHtml("2x", "x<sup>2</sup> + 1"), fn: function (x) { return (2 * x) / (x * x + 1); }, pts: [1, -1, 2] },
+    { id: 18, group: 3, display: "x&middot;ln x", answer: "ln x + 1", fn: function (x) { return Math.log(x) + 1; }, pts: [1, 2, 0.5] },
+    { id: 19, group: 3, display: fracHtml("ln x", "x"), answer: fracHtml("1 &minus; ln x", "x<sup>2</sup>"), fn: function (x) { return (1 - Math.log(x)) / (x * x); }, pts: [1, 2, 0.5] },
+    { id: 20, group: 3, display: "log x", answer: fracHtml("1", "x&middot;ln 10"), fn: function (x) { return 1 / (x * Math.log(10)); }, pts: [1, 2, 0.5] }
+  ];
+
+  function parseExpression(raw) {
+    var expr = raw.replace(/\s+/g, "");
+    if (expr.length === 0) return null;
+    var allowedWords = ["x", "sqrt", "sin", "cos", "tan", "exp", "ln", "log", "e"];
+    var letterRuns = expr.match(/[a-zA-Z]+/g) || [];
+    for (var i = 0; i < letterRuns.length; i++) {
+      var run = letterRuns[i].toLowerCase();
+      if (allowedWords.indexOf(run) === -1) return null;
+    }
+    if (!/^[0-9x+\-*/^().a-zA-Z]+$/.test(expr)) return null;
+
+    expr = expr.replace(/\^/g, "**");
+    expr = expr.replace(/sqrt/gi, "Math.sqrt");
+    expr = expr.replace(/sin/gi, "Math.sin");
+    expr = expr.replace(/cos/gi, "Math.cos");
+    expr = expr.replace(/tan/gi, "Math.tan");
+    expr = expr.replace(/e(?!xp)/gi, "Math.E");
+    expr = expr.replace(/exp/gi, "Math.exp");
+    expr = expr.replace(/log/gi, "Math.log10");
+    expr = expr.replace(/ln/gi, "Math.log");
+
+    for (var pass = 0; pass < 3; pass++) {
+      expr = expr.replace(/(\d)(x)/gi, "$1*$2");
+      expr = expr.replace(/(\d)(\()/g, "$1*$2");
+      expr = expr.replace(/(\d)(Math)/g, "$1*$2");
+      expr = expr.replace(/(x)(\d)/gi, "$1*$2");
+      expr = expr.replace(/(x)(\()/gi, "$1*$2");
+      expr = expr.replace(/(x)(Math)/gi, "$1*$2");
+      expr = expr.replace(/(\))(x)/gi, "$1*$2");
+      expr = expr.replace(/(\))(\()/g, "$1*$2");
+      expr = expr.replace(/(\))(Math)/g, "$1*$2");
+    }
+
+    try {
+      var fn = new Function("x", "return (" + expr + ");");
+      fn(1);
+      return fn;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function valuesMatch(a, b) {
+    if (!isFinite(a) || !isFinite(b)) return false;
+    var tolerance = Math.max(1e-4, Math.abs(b) * 1e-6);
+    return Math.abs(a - b) <= tolerance;
+  }
+
+  function checkProblem(problem) {
+    var input = document.getElementById("input-" + problem.id);
+    var card = document.getElementById("card-" + problem.id);
+    var chip = document.getElementById("chip-" + problem.id);
+    var userFn = parseExpression(input.value);
+
+    if (!userFn) {
+      card.dataset.state = "incorrect";
+      chip.dataset.state = "incorrect";
+      chip.textContent = "อ่านคำตอบไม่ได้";
+      return;
+    }
+
+    var allMatch = true;
+    for (var i = 0; i < problem.pts.length; i++) {
+      var x = problem.pts[i];
+      var expected, actual;
+      try {
+        expected = problem.fn(x);
+        actual = userFn(x);
+      } catch (e) {
+        allMatch = false;
+        break;
+      }
+      if (!valuesMatch(actual, expected)) {
+        allMatch = false;
+        break;
+      }
+    }
+
+    card.dataset.state = allMatch ? "correct" : "incorrect";
+    chip.dataset.state = allMatch ? "correct" : "incorrect";
+    chip.textContent = allMatch ? "ถูกต้อง" : "ยังไม่ถูกต้อง";
+    updateScore();
+  }
+
+  function updateScore() {
+    var correct = 0;
+    problems.forEach(function (p) {
+      var chip = document.getElementById("chip-" + p.id);
+      if (chip.dataset.state === "correct") correct++;
+    });
+    document.getElementById("scoreChip").textContent = "ทำถูก " + correct + " / " + problems.length;
+  }
+
+  function toggleAnswer(id) {
+    var box = document.getElementById("answer-" + id);
+    box.classList.toggle("shown");
+    var link = document.getElementById("reveallink-" + id);
+    link.textContent = box.classList.contains("shown") ? "ซ่อนเฉลย" : "แสดงเฉลย";
+  }
+
+  function renderProblem(problem) {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.id = "card-" + problem.id;
+    card.dataset.state = "unanswered";
+
+    card.innerHTML =
+      '<div class="card-head">' +
+        '<span class="qnum">' + problem.id + '.</span>' +
+        '<span class="fx">f(x) = ' + problem.display + '</span>' +
+      '</div>' +
+      '<div class="input-row">' +
+        '<span class="prefix">f&prime;(x) =</span>' +
+        '<input type="text" id="input-' + problem.id + '" placeholder="เช่น cos(x)" autocomplete="off" spellcheck="false" />' +
+        '<button class="btn-check" type="button" id="checkbtn-' + problem.id + '">ตรวจ</button>' +
+      '</div>' +
+      '<div class="status-row">' +
+        '<span class="chip" id="chip-' + problem.id + '" data-state="unanswered">ยังไม่ตอบ</span>' +
+        '<button class="reveal-link" type="button" id="reveallink-' + problem.id + '">แสดงเฉลย</button>' +
+      '</div>' +
+      '<div class="answer-box" id="answer-' + problem.id + '">เฉลย: f&prime;(x) = ' + problem.answer + '</div>';
+
+    return card;
+  }
+
+  var group1 = document.getElementById("group1");
+  var group2 = document.getElementById("group2");
+  var group3 = document.getElementById("group3");
+  var groupEls = { 1: group1, 2: group2, 3: group3 };
+
+  problems.forEach(function (problem) {
+    var card = renderProblem(problem);
+    groupEls[problem.group].appendChild(card);
+  });
+
+  problems.forEach(function (problem) {
+    document.getElementById("checkbtn-" + problem.id).addEventListener("click", function () {
+      checkProblem(problem);
+    });
+    document.getElementById("input-" + problem.id).addEventListener("keydown", function (e) {
+      if (e.key === "Enter") checkProblem(problem);
+    });
+    document.getElementById("reveallink-" + problem.id).addEventListener("click", function () {
+      toggleAnswer(problem.id);
+    });
+  });
+
+  document.getElementById("revealAllBtn").addEventListener("click", function () {
+    var anyHidden = problems.some(function (p) {
+      return !document.getElementById("answer-" + p.id).classList.contains("shown");
+    });
+    problems.forEach(function (p) {
+      var box = document.getElementById("answer-" + p.id);
+      var link = document.getElementById("reveallink-" + p.id);
+      if (anyHidden) {
+        box.classList.add("shown");
+        link.textContent = "ซ่อนเฉลย";
+      } else {
+        box.classList.remove("shown");
+        link.textContent = "แสดงเฉลย";
+      }
+    });
+    document.getElementById("revealAllBtn").textContent = anyHidden ? "ซ่อนเฉลยทั้งหมด" : "แสดงเฉลยทั้งหมด";
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    problems.forEach(function (p) {
+      document.getElementById("input-" + p.id).value = "";
+      document.getElementById("card-" + p.id).dataset.state = "unanswered";
+      var chip = document.getElementById("chip-" + p.id);
+      chip.dataset.state = "unanswered";
+      chip.textContent = "ยังไม่ตอบ";
+      document.getElementById("answer-" + p.id).classList.remove("shown");
+      document.getElementById("reveallink-" + p.id).textContent = "แสดงเฉลย";
+    });
+    document.getElementById("revealAllBtn").textContent = "แสดงเฉลยทั้งหมด";
+    updateScore();
+  });
+})();
+</script>
+</body>
+</html>
